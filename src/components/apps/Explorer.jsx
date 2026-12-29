@@ -1,8 +1,14 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
 import Draggable from "react-draggable";
-import AboutMe from "../apps/AboutMe";
+import TitleBar from "../layout/TitleBar";
+import { useDragBounds } from "../../hooks/useViewport";
 
-const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
+// The About section pulls in a large icon library, so it is loaded on demand
+// instead of on every visit to the desktop.
+const AboutMe = lazy(() => import("../apps/AboutMe"));
+
+const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, requestedPage }) => {
+  const bounds = useDragBounds(1128, 624);
   const [page, setPage] = useState("About Me");
   const [icon, setIcon] = useState(null);
   const explorerRef = useRef(null);
@@ -11,6 +17,10 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
   const handleDivClick = (divNumber) => {
     setExpandedDiv(divNumber === expandedDiv ? 0 : divNumber);
   };
+
+  useEffect(() => {
+    if (requestedPage) setPage(requestedPage);
+  }, [requestedPage]);
 
   useEffect(() => {
     if (aboutMe === true) setIcon("home");
@@ -30,26 +40,19 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
       <Draggable handle=".title-bar" nodeRef={explorerRef} bounds={bounds}>
         <div
           ref={explorerRef}
-          className="window bg-black h-[39rem] w-[70.5rem] rounded-xl overflow-hidden border-neutral-700 border-[1.5px] pointer-events-auto"
+          role="dialog"
+          aria-label="File Explorer"
+          className="window pointer-events-auto flex flex-col h-[min(39rem,calc(100vh-5.5rem))] w-[min(70.5rem,calc(100vw-1rem))] overflow-hidden rounded-xl border-[1.5px] border-neutral-700 bg-black"
         >
-          <div className="title-bar">
-            <div className="text-white h-9 w-full flex justify-end select-none">
-              <div className="material-symbols-outlined hover:bg-neutral-800 mb-2 w-11 flex justify-center items-center text-xl">
-                minimize
-              </div>
-              <div className="material-symbols-outlined hover:bg-neutral-800 mb-2 w-11 flex justify-center items-center text-sm">
-                check_box_outline_blank
-              </div>
-              <div
-                className="material-symbols-outlined hover:bg-red-700 mb-2 w-12 flex justify-center items-center text-xl"
-                onClick={toggleExplorer}
-              >
-                close
-              </div>
-            </div>
-          </div>
-          <div className="content text-white select-none">
-            <div className="absolute bg-neutral-800 top-[6.5px] h-[2em] left-[6px] w-60 rounded-t-lg flex">
+          <TitleBar
+            title={aboutMe === true ? "Home" : page}
+            icon={icon ? `/images/folders/${icon}.png` : undefined}
+            onClose={toggleExplorer}
+            onMinimize={toggleExplorer}
+          />
+          <div className="flex min-h-0 flex-1 flex-col text-white select-none">
+            <div className="flex shrink-0 items-end bg-neutral-900 pl-1.5 pt-1">
+            <div className="bg-neutral-800 h-8 w-60 rounded-t-lg flex">
               <div className="flex justify-between items-center w-full">
                 <div className="pl-2 text-xs flex">
                   <img
@@ -63,39 +66,42 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                   close
                 </div>
               </div>
-              <div className="material-symbols-outlined absolute left-60 ml-0.5 h-7 w-8 flex justify-center hover:bg-neutral-800 rounded-md items-center text-xl">
+              <div className="material-symbols-outlined ml-0.5 h-7 w-8 flex justify-center hover:bg-neutral-800 rounded-md items-center text-xl">
                 add
               </div>
             </div>
-            <div className="bg-neutral-800 w-full h-12 border-neutral-700 border-b-[1.5px] mt-1 flex">
+            </div>
+            <div className="bg-neutral-800 w-full h-12 shrink-0 border-neutral-700 border-b-[1.5px] flex">
               <div className="flex justify-around w-48 py-2">
                 <button
-                  class={`material-symbols-outlined font-extralight text-xl hover:bg-neutral-600 rounded-md hover:bg-opacity-50 ${
-                    handleDivClick === !0 ? "opacity-45" : "font-bold"
+                  type="button"
+                  aria-label="Back"
+                  className={`material-symbols-outlined font-extralight text-xl hover:bg-neutral-600 rounded-md hover:bg-opacity-50 ${
+                    expandedDiv === 0 ? "opacity-45" : "font-bold"
                   }`}
                   onClick={() => handleDivClick(0)}
                 >
                   arrow_back
                 </button>
-                <div class="material-symbols-outlined font-extralight text-xl opacity-45">
+                <div className="material-symbols-outlined font-extralight text-xl opacity-45">
                   arrow_forward
                 </div>
-                <div class="material-symbols-outlined font-extralight text-xl hover:bg-neutral-600 rounded-md hover:bg-opacity-50">
+                <div className="material-symbols-outlined font-extralight text-xl hover:bg-neutral-600 rounded-md hover:bg-opacity-50">
                   arrow_upward
                 </div>
-                <div class="material-symbols-outlined font-extralight text-xl hover:bg-neutral-600 rounded-md hover:bg-opacity-50">
+                <div className="material-symbols-outlined font-extralight text-xl hover:bg-neutral-600 rounded-md hover:bg-opacity-50">
                   refresh
                 </div>
               </div>
               <div className="flex bg-neutral-700 bg-opacity-50 my-1.5 rounded-md items-center text-sm px-2 mx-2 flex-grow gap-2 font-extralight">
-                <div class="material-symbols-outlined font-extralight">
+                <div className="material-symbols-outlined font-extralight">
                   home
                 </div>
-                <div class="material-symbols-outlined font-extralight">
+                <div className="material-symbols-outlined font-extralight">
                   navigate_next
                 </div>
                 <div> {aboutMe === true ? "Home" : page}</div>
-                <div class="material-symbols-outlined font-extralight">
+                <div className="material-symbols-outlined font-extralight">
                   navigate_next
                 </div>
                 <div>
@@ -108,7 +114,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                 <div className="opacity-80">
                   Search {aboutMe === true ? "Home" : page}
                 </div>
-                <div class="material-symbols-outlined font-extralight text-sm">
+                <div className="material-symbols-outlined font-extralight text-sm">
                   search
                 </div>
               </div>
@@ -208,10 +214,11 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                 Details
               </div>
             </div>
+            <div className="relative min-h-0 flex-1 overflow-y-auto">
             {aboutMe === true ? (
               <>
-                <div className="flex flex-row h-full bg-neutral-900">
-                  <div className="w-40 h-[100vh] pt-2 border-neutral-700 border-r-[1.5px] px-[2px]">
+                <div className="flex flex-row h-full min-h-full bg-neutral-900">
+                  <div className="w-40 shrink-0 overflow-y-auto pt-2 border-neutral-700 border-r-[1.5px] px-[2px]">
                     <div className="border-b-[1.5px] border-neutral-700 h-20">
                       <div className="flex items-center justify-center mr-8 text-xs hover:bg-neutral-700 w-full h-8 rounded-sm">
                         <img
@@ -238,7 +245,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                           className="w-5 h-5 mr-1"
                         />
                         Desktop
-                        <div class="material-symbols-outlined absolute right-1 text-sm opacity-40 rotate-45">
+                        <div className="material-symbols-outlined absolute right-1 text-sm opacity-40 rotate-45">
                           keep
                         </div>
                       </div>
@@ -249,7 +256,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                           className="w-5 h-5 mr-1"
                         />
                         Downloads
-                        <div class="material-symbols-outlined absolute right-1 text-sm opacity-40 rotate-45">
+                        <div className="material-symbols-outlined absolute right-1 text-sm opacity-40 rotate-45">
                           keep
                         </div>
                       </div>
@@ -259,7 +266,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                           alt="details"
                           className="w-5 h-5 mr-1"
                         />
-                        <div class="material-symbols-outlined absolute right-1 text-sm opacity-40 rotate-45">
+                        <div className="material-symbols-outlined absolute right-1 text-sm opacity-40 rotate-45">
                           keep
                         </div>
                         Documents
@@ -271,7 +278,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                           className="w-5 h-5 mr-1"
                         />
                         Pictures
-                        <div class="material-symbols-outlined absolute right-1 text-sm opacity-40 rotate-45">
+                        <div className="material-symbols-outlined absolute right-1 text-sm opacity-40 rotate-45">
                           keep
                         </div>
                       </div>
@@ -282,7 +289,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                           className="w-5 h-5 mr-1"
                         />
                         Music
-                        <div class="material-symbols-outlined absolute right-1 text-sm opacity-40 rotate-45">
+                        <div className="material-symbols-outlined absolute right-1 text-sm opacity-40 rotate-45">
                           keep
                         </div>
                       </div>
@@ -293,7 +300,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                           className="w-5 h-5 mr-1"
                         />
                         Videos
-                        <div class="material-symbols-outlined absolute right-1 text-sm opacity-40 rotate-45">
+                        <div className="material-symbols-outlined absolute right-1 text-sm opacity-40 rotate-45">
                           keep
                         </div>
                       </div>
@@ -306,7 +313,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                           className="w-4 h-4 mr-1"
                         />
                         This PC
-                        <div class="material-symbols-outlined absolute left-2 text-lg opacity-30">
+                        <div className="material-symbols-outlined absolute left-2 text-lg opacity-30">
                           chevron_right
                         </div>
                       </div>
@@ -317,7 +324,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                           className="w-4 h-4 mr-1"
                         />
                         Network
-                        <div class="material-symbols-outlined absolute left-2 text-lg opacity-30">
+                        <div className="material-symbols-outlined absolute left-2 text-lg opacity-30">
                           chevron_right
                         </div>
                       </div>
@@ -343,7 +350,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                             <div className="font-light opacity-50">
                               Stored Locally
                             </div>
-                            <div class="material-symbols-outlined text-sm opacity-40 rotate-45">
+                            <div className="material-symbols-outlined text-sm opacity-40 rotate-45">
                               keep
                             </div>
                           </div>
@@ -361,7 +368,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                             <div className="font-light opacity-50">
                               Stored Locally
                             </div>
-                            <div class="material-symbols-outlined text-sm opacity-40 rotate-45">
+                            <div className="material-symbols-outlined text-sm opacity-40 rotate-45">
                               keep
                             </div>
                           </div>
@@ -379,7 +386,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                             <div className="font-light opacity-50">
                               Stored Locally
                             </div>
-                            <div class="material-symbols-outlined text-sm opacity-40 rotate-45">
+                            <div className="material-symbols-outlined text-sm opacity-40 rotate-45">
                               keep
                             </div>
                           </div>
@@ -397,7 +404,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                             <div className="font-light opacity-50">
                               Stored Locally
                             </div>
-                            <div class="material-symbols-outlined text-sm opacity-40 rotate-45">
+                            <div className="material-symbols-outlined text-sm opacity-40 rotate-45">
                               keep
                             </div>
                           </div>
@@ -415,7 +422,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                             <div className="font-light opacity-50">
                               Stored Locally
                             </div>
-                            <div class="material-symbols-outlined text-sm opacity-40 rotate-45">
+                            <div className="material-symbols-outlined text-sm opacity-40 rotate-45">
                               keep
                             </div>
                           </div>
@@ -433,7 +440,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                             <div className="font-light opacity-50">
                               Stored Locally
                             </div>
-                            <div class="material-symbols-outlined text-sm opacity-40 rotate-45">
+                            <div className="material-symbols-outlined text-sm opacity-40 rotate-45">
                               keep
                             </div>
                           </div>
@@ -459,7 +466,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
               </>
             ) : (
               <div className="flex flex-row h-full bg-neutral-900">
-                <div className="w-40 h-[100vh] pt-2 border-neutral-700 border-r-[1.5px] px-[2px]">
+                <div className="w-40 shrink-0 overflow-y-auto pt-2 border-neutral-700 border-r-[1.5px] px-[2px]">
                   <div
                     className={`flex items-center pl-2.5 mr-8 text-xs w-full h-8 rounded-sm ${
                       page === "About Me"
@@ -546,7 +553,7 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                     Resume
                   </div>
                   <a
-                    href="https://youtube.com"
+                    href="https://github.com/Shreyas850"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center pl-2.5 mr-8 text-xs w-full h-10 rounded-sm hover:bg-neutral-700 text-white bg-neutral-800 border border-black text-center border-opacity-30 gap-2 group"
@@ -554,16 +561,25 @@ const Explorer = ({ isExplorerOpen, toggleExplorer, aboutMe, bounds }) => {
                     <span className="material-symbols-outlined text-sm ml-5 group-hover:text-red-700">
                       favorite
                     </span>
-                    Sponser
+                    Sponsor
                   </a>
                 </div>
-                <AboutMe
-                  page={page}
-                  expandedDiv={expandedDiv}
-                  handleDivClick={handleDivClick}
-                />
+                <Suspense
+                  fallback={
+                    <div className="flex flex-1 items-center justify-center text-sm text-neutral-400">
+                      Loading…
+                    </div>
+                  }
+                >
+                  <AboutMe
+                    page={page}
+                    expandedDiv={expandedDiv}
+                    handleDivClick={handleDivClick}
+                  />
+                </Suspense>
               </div>
             )}
+            </div>
           </div>
         </div>
       </Draggable>

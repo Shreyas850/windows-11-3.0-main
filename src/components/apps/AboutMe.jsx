@@ -2,19 +2,19 @@ import React from "react";
 import {
   profileDescription,
   educationExperience,
-  skills,
   githubRepos,
 } from "../../data/data";
+import { skills } from "../../data/skills";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 
 const SkillItem = ({ skillItem, isTechStack = false, iconSize = 15 }) => {
-  if (!skillItem || !skillItem.icon) {
-    return null;
-  }
+  if (!skillItem?.Icon) return null;
+
+  const { Icon } = skillItem;
 
   return (
     <div className="flex items-center ring-2 ring-neutral-700 bg-neutral-900 rounded-sm p-2 pl-3">
-      {React.cloneElement(skillItem.icon, { size: iconSize })}
+      <Icon size={iconSize} color={skillItem.color} aria-hidden="true" />
       <span
         className={`ml-2 text-neutral-400 text-selection hover:text-neutral-200 duration-150 ease-in-out cursor-pointer ${
           isTechStack ? "text-xs" : "text-sm"
@@ -54,7 +54,7 @@ const ProjectCard = ({ repo }) => {
         </a>
       </div>
       <h3 className="font-bold mt-6">{repo.name}</h3>
-      <p className="text-neutral-700 mt-4 text-sm">{repo.description}</p>
+      <p className="text-neutral-400 mt-4 text-sm">{repo.description}</p>
       <div className="flex items-center mt-4 gap-2 flex-wrap">
         {renderSkills()}
       </div>
@@ -62,24 +62,27 @@ const ProjectCard = ({ repo }) => {
   );
 };
 
-const Skill = ({ icon, name, size }) => (
-  <div
-    className={`w-[${
-      size === 48 ? "6em" : "5em"
-    }] h-24 flex flex-col justify-center items-center rounded-md hover:bg-white hover:bg-opacity-20 p-2`}
-  >
-    {React.cloneElement(icon, { size })}
-    <div className="text-balance text-center text-sm select-none pt-2">
-      {name}
+const Skill = ({ skill, size }) => {
+  const { Icon, name, color } = skill;
+
+  return (
+    <div
+      style={{ width: size === 48 ? "6em" : "5em" }}
+      className="h-24 flex flex-col justify-center items-center rounded-md hover:bg-white hover:bg-opacity-20 p-2"
+    >
+      <Icon size={size} color={color} aria-hidden="true" />
+      <div className="text-balance text-center text-sm select-none pt-2">
+        {name}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 const SkillsList = ({ x, y }) => (
   <div className="flex flex-wrap gap-2">
     <>
-      {skills.slice(x, y).map((skill) => (
-        <Skill key={skill.key} icon={skill.icon} name={skill.name} size={48} />
+      {skills.slice(x, y).map((item) => (
+        <Skill key={item.key} skill={item} size={48} />
       ))}
     </>
   </div>
@@ -93,7 +96,7 @@ const AboutMe = ({ page, handleDivClick, expandedDiv }) => {
           <div className="hero min-h-auto justify-start">
             <div className="hero-content flex-col lg:flex-row">
               <img
-                src="https://i.pinimg.com/564x/05/6c/65/056c65643e34cb3927358b2c031b7c05.jpg"
+                src="/profile.jpg"
                 className="max-w-sm rounded-lg shadow-2xl h-96 w-96"
                 alt="Profile"
               />
@@ -160,12 +163,11 @@ const AboutMe = ({ page, handleDivClick, expandedDiv }) => {
               </div>
               <hr className="bg-gray-500" />
             </li>
-            <div className="mx-auto">???</div>
           </ul>
         );
       case "Skills":
         return (
-          <div className="main-container flex h-screen relative">
+          <div className="main-container flex h-full relative">
             {expandedDiv === 0 && (
               <>
                 <div
@@ -282,9 +284,22 @@ const AboutMe = ({ page, handleDivClick, expandedDiv }) => {
         );
       case "Resume":
         return (
-          <main className="border-0 flex w-full justify-center opacity-75 mt-2 text-sm">
-            too bored to make a resume.
-          </main>
+          <div className="mt-4 rounded-lg border border-neutral-700 bg-neutral-900/70 p-6 text-sm text-neutral-300">
+            <h2 className="mb-2 text-lg font-semibold text-white">Résumé</h2>
+            <p>
+              The full CV is available on request. The quick version: I build
+              full-stack web apps with React, Node.js and Python, and I like
+              shipping things people can actually use.
+            </p>
+            <a
+              href="https://github.com/Shreyas850"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block rounded-md bg-neutral-800 px-4 py-2 text-xs hover:bg-neutral-700"
+            >
+              Get in touch on GitHub ↗
+            </a>
+          </div>
         );
       default:
         return "404 not found";
@@ -292,7 +307,7 @@ const AboutMe = ({ page, handleDivClick, expandedDiv }) => {
   };
 
   return (
-    <main className="h-[100vh] w-full ml-2.5 mt-2">{renderPageContent()}</main>
+    <main className="h-full w-full ml-2.5 mt-2 pr-2">{renderPageContent()}</main>
   );
 };
 

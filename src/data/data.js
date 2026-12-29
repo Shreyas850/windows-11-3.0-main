@@ -1,27 +1,7 @@
-import {
-  JavascriptOriginal,
-  PythonOriginal,
-  Html5Original,
-  Css3Original,
-  ExpressOriginal,
-  ReactOriginal,
-  NextjsOriginal,
-  TailwindcssOriginal,
-  BootstrapPlain,
-  NodejsOriginal,
-  MongodbPlain,
-  PostmanPlain,
-  CPlain,
-  DjangoPlain,
-  MysqlOriginalWordmark,
-  PostgresqlOriginal,
-  PhotoshopOriginal,
-  FigmaOriginal,
-  BlenderOriginal,
-} from "devicons-react";
+// Static profile content. Icons for the skill list live in ./skills.js so the
+// (large) icon package is only downloaded when the About Me window is opened.
 
-// Constants
-const githubLink = "https://github.com/Shreyas850l";
+const githubLink = "https://github.com/Shreyas850";
 
 // Profile Description
 export const profileDescription = [
@@ -46,10 +26,10 @@ export const workExperienceTemplate = [
 export const githubRepos = [
 {
     name: "Portfolio",
-    techUsed: ["HTML, CSS" & "Javascript"],
+    techUsed: ["HTML", "CSS", "JavaScript"],
     description: "Uncover deeper insights into my journey and capabilities.",
     githubLink: `${githubLink}/Portfolio`,
-    liveURL: "https://khush-v2.netlify.app/",
+    liveURL: `${githubLink}/Portfolio`,
   },
   {
     name: "Emoji-TicTacToe",
@@ -73,7 +53,7 @@ export const githubRepos = [
     description:
       "NYX is a sleek Website Blocker that empowers users to block distracting websites for set durations, promoting productivity and focus.",
     githubLink: `${githubLink}/nyx`,
-    liveURL: "https://github.com/Shreyas850/nyx-website-blocker" ,
+    liveURL: "https://github.com/Shreyas850/nyx-website-blocker",
   },
 ];
 
@@ -95,176 +75,20 @@ export const educationExperience = [
   },
 ];
 
-const iconSize = 15;
-const iconClass = "mx-auto";
-
-export const skills = [
-  {
-    key: 1,
-    name: "Python",
-    type: "language",
-    icon: PythonOriginal ? (
-      <PythonOriginal className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 2,
-    name: "JavaScript",
-    type: "language",
-    icon: JavascriptOriginal ? (
-      <JavascriptOriginal className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 3,
-    name: "HTML",
-    type: "language",
-    icon: Html5Original ? (
-      <Html5Original className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 4,
-    name: "CSS",
-    type: "language",
-    icon: Css3Original ? (
-      <Css3Original className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 5,
-    name: "React",
-    type: "framework",
-    icon: ReactOriginal ? (
-      <ReactOriginal className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 6,
-    name: "Next.js",
-    type: "framework",
-    icon: NextjsOriginal ? (
-      <NextjsOriginal className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 7,
-    name: "TailwindCSS",
-    type: "framework",
-    icon: TailwindcssOriginal ? (
-      <TailwindcssOriginal className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 8,
-    name: "Bootstrap",
-    type: "framework",
-    icon: BootstrapPlain ? (
-      <BootstrapPlain className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 9,
-    name: "Node.JS",
-    type: "framework",
-    icon: NodejsOriginal ? (
-      <NodejsOriginal className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 10,
-    name: "MongoDB",
-    type: "database",
-    icon: MongodbPlain ? (
-      <MongodbPlain className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 11,
-    name: "Postman",
-    type: "tool",
-    icon: PostmanPlain ? (
-      <PostmanPlain className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 12,
-    name: "C",
-    type: "language",
-    icon: CPlain ? <CPlain className={iconClass} size={iconSize} /> : null,
-  },
-  {
-    key: 13,
-    name: "Express",
-    type: "framework",
-    icon: ExpressOriginal ? (
-      <ExpressOriginal className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 14,
-    name: "Django",
-    type: "framework",
-    icon: DjangoPlain ? (
-      <DjangoPlain className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 15,
-    name: "MySQL",
-    type: "database",
-    icon: MysqlOriginalWordmark ? (
-      <MysqlOriginalWordmark className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 16,
-    name: "PostgreSQL",
-    type: "database",
-    icon: PostgresqlOriginal ? (
-      <PostgresqlOriginal className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 17,
-    name: "Blender",
-    type: "tool",
-    icon: BlenderOriginal ? (
-      <BlenderOriginal className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 18,
-    name: "Photoshop",
-    type: "tool",
-    icon: PhotoshopOriginal ? (
-      <PhotoshopOriginal className={iconClass} size={iconSize} />
-    ) : null,
-  },
-  {
-    key: 19,
-    name: "Figma",
-    type: "tool",
-    icon: FigmaOriginal ? (
-      <FigmaOriginal className={iconClass} size={iconSize} />
-    ) : null,
-  },
-];
-
 const appsData = [
   {
     id: 1,
     name: "Google Chrome",
     icon: "/images/apps/chrome.png",
     action: "browser",
-    size: "w-18 h-18",
+    size: "w-16 h-16",
   },
   {
     id: 2,
     name: "About Me",
     icon: "/images/apps/folder.png",
     action: "explorer",
-    size: "w-18 h-18",
+    size: "w-16 h-16",
   },
   {
     id: 3,
@@ -290,14 +114,14 @@ const appsData = [
   {
     id: 6,
     name: "VS Code",
-    icon: "https://laaouatni.github.io/w11CSS/images/vs-code.ico",
+    icon: "/images/apps/vscode.svg",
     action: "vscode",
-    size: "w-8 h-8",
+    size: "w-10 h-10",
   },
   {
     id: 7,
     name: "Emoji TicTacToe",
-    icon: "https://raw.githubusercontent.com/MishanPoudel/Emoji-TicTacToe/main/public/favicon.ico",
+    icon: "/images/apps/emoji.svg",
     action: "app",
     subAction: "emoji",
     size: "w-10 h-10",
@@ -305,10 +129,65 @@ const appsData = [
   {
     id: 8,
     name: "Spotify",
-    icon: "https://www.freepnglogos.com/uploads/spotify-logo-png/image-gallery-spotify-logo-21.png",
+    icon: "/images/apps/spotify.svg",
     action: "app",
     subAction: "spotify",
     size: "w-10 h-10",
+  },
+  {
+    id: 9,
+    name: "Terminal",
+    icon: "/images/apps/terminal.png",
+    action: "app",
+    subAction: "terminal",
+    size: "w-10 h-10",
+  },
+];
+
+// Apps listed in the Start menu "Pinned" grid. Every entry launches a real window.
+export const pinnedApps = [
+  { id: 1, name: "Google Chrome", icon: "/images/apps/chrome.png", action: "browser" },
+  { id: 2, name: "Microsoft Edge", icon: "/images/apps/edge.png", action: "browser" },
+  { id: 3, name: "About Me", icon: "/images/apps/folder.png", action: "explorer" },
+  { id: 4, name: "VS Code", icon: "/images/apps/vscode.svg", action: "vscode" },
+  { id: 5, name: "Calculator", icon: "/images/apps/calculator.png", action: "calculator" },
+  { id: 6, name: "Terminal", icon: "/images/apps/terminal.png", action: "app", subAction: "terminal" },
+  { id: 7, name: "Emoji TicTacToe", icon: "/images/apps/emoji.svg", action: "app", subAction: "emoji" },
+  { id: 8, name: "Spotify", icon: "/images/apps/spotify.svg", action: "app", subAction: "spotify" },
+  { id: 9, name: "Recycle Bin", icon: "/images/apps/recyclebin.png", action: "recycle" },
+];
+
+// "Recommended" tiles in the Start menu.
+export const recommendedApps = [
+  {
+    id: 1,
+    name: "About Me",
+    description: "Read the full story",
+    icon: "/images/apps/folder.png",
+    action: "explorer",
+  },
+  {
+    id: 2,
+    name: "My Stuffs",
+    description: "Projects & experiments",
+    icon: "/images/folders/projects.png",
+    action: "explorer",
+    subAction: { page: "My Stuffs" },
+  },
+  {
+    id: 3,
+    name: "Calculator",
+    description: "It does maths now",
+    icon: "/images/apps/calculator.png",
+    action: "calculator",
+  },
+  {
+    id: 4,
+    name: "Terminal",
+    description: "Try `help`",
+    icon: "/images/apps/terminal.png",
+    action: "app",
+    subAction: "terminal",
   },
 ];
 
@@ -317,6 +196,5 @@ export default appsData;
 
 // Social Media Links
 export const socialMediaLinks = {
-  linkedin: "https://www.linkedin.com/in/mishanpoudel/",
   github: githubLink,
 };

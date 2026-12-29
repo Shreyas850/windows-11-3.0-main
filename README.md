@@ -1,105 +1,113 @@
 # <div style="margin:10px 0px; font-size:50px;" align="center">🖥️ Windows 11</div>
 
-Welcome to the **Windows Clone** app built with **React.js**! 🎉 Dive into this interactive simulation of the Windows operating system, packed with apps and features to play around with. Let’s get started!
-
 <p align="center">
-    <img src="public/screenshots/desktop.png" alt="desktop" width="400px">
-    <img src="public/screenshots/lockscreen.png" alt="lockscreen" width="400px">
-    <p align="center"><strong>You can enter anything on the login page to gain access to the app. No need for actual credentials!</strong></p>
+  <strong>An interactive Windows 11 desktop, built as a portfolio.</strong><br />
+  Draggable windows, a working calculator, a terminal that answers back, a start menu with search — all in the browser.
 </p>
 
-## <div style="margin-left:10px;">🎨 Features
-
-- **🌐 Chrome**: Surf the web just like in a real Chrome browser.
-- **🧮 Calculator**: Perform basic arithmetic operations with this handy calculator.
-- **💻 VS Code**: Virtual Visual Studio Code environment.
-- **🕹️ Emoji Tic-Tac-Toe**: Play a fun game of Tic-Tac-Toe using emojis!
-- **🎵 Spotify**: Enjoy a simulated music player interface.
-- **📁 About Me**: Learn about ME.
-
-## <div style="margin-left:10px;">🚀 Installation
-
-To get this project running on your local machine, follow these simple steps:
-
-1. **Clone the repository:**
-
-   ```bash
-   git clone https://github.com/Shreyas850/Windows11-3.0
-   ```
-
-2. **Navigate to the project directory:**
-
-   ```bash
-   cd Windows11-3.0
-   ```
-
-3. **Install the dependencies:**
-
-   ```bash
-   npm install
-   ```
-
-4. **Start the development server:**
-
-   ```bash
-   npm start
-   ```
-
-   Your app will open in your default web browser at [http://localhost:3000](http://localhost:3000) 🎉
-
-## <div style="margin-left:10px;">💻 Usage
-
-- **Login Page**: You can enter anything on the login page to gain access to the app. No need for actual credentials! 🔐
-- Click on the icons on the desktop to open the different apps.
-- Use the taskbar to switch between open applications.
-- Interact with the apps to explore their features and functionalities!
-
-## <div style="margin-left:10px;">🛠️ Technologies Used
-
-- **React.js**: For building the interactive user interface.
-- **Tailwind CSS**: For styling the components and creating a desktop-like experience.
-- **React Router DOM**: For managing navigation and routing within the app.
-- **Framer Motion**: For adding animations and transitions.
-- **React Draggable**: For making elements draggable.
-
-## <div style="margin-left:10px;">🤝 Contributing
-
-Want to contribute? We’d love your help! Fork the repository, make your changes, and submit a pull request. Please follow the coding standards and include tests where necessary.
-
-## <div style="margin-left:10px;">⭐ Support
-
-If you enjoy this project or find it useful, please consider giving it a star on [GitHub](https://github.com/Shreyas850/windows-11-3.0-main. Your support means a lot and helps encourage further development! 🌟
-
-## <div style="margin-left:10px;"> Contact
-
-Got questions or feedback? Reach out at [your-email@example.com](mailto:shreyasms49@gmail.com). We’d love to hear from you!
-
-## <div style="margin-left:10px;">🚧 Note
-
-I’m a beginner in React.js and web development, so my code might not be perfect. I’m constantly learning and improving, so any constructive feedback is appreciated!
-
-## <div style="margin-left:10px;">📸 Screenshots
-
 <p align="center">
-    <img src="public/screenshots/desktop.png" alt="desktop" width="400px"">
-    <img src="public/screenshots/browser.png" alt="browser" width="400px"">
-    <img src="public/screenshots/vscode.png" alt="vscode" width="400px"">
-    <img src="public/screenshots/calculator.png" alt="calculator" width="400px"">
-    <img src="public/screenshots/emoji.png" alt="emoji" width="400px"">
-    <img src="public/screenshots/explorer.png" alt="explorer" width="400px"">
-    <img src="public/screenshots/switch.png" alt="switch" width="400px"">
-    <img src="public/screenshots/sleep.png" alt="sleep" width="400px"">
-    <img src="public/screenshots/spotify.png" alt="spotify" width="400px"">
-    <img src="public/screenshots/startmenu.png" alt="startmenu" width="400px"">
-    <img src="public/screenshots/aboutme.png" alt="aboutme" width="400px"">
+  <img src="public/screenshots/desktop.png" alt="Desktop" width="49%">
+  <img src="public/screenshots/lockscreen.png" alt="Lock screen" width="49%">
 </p>
 
-## <div style="margin-left:10px;"> 💡 Inspiration
-
-This project was slightly inspired by [Vivek Patel's portfolio](https://vivek9patel.github.io/). Check it out for more creative ideas and inspiration!
-
 <p align="center">
-  <img src="https://i.pinimg.com/originals/d8/55/a2/d855a216c91d7d79fec9ec14c12d9a9b.gif" alt="gif" width="100%">
+  <strong>Any password unlocks the demo — no real credentials are checked or stored.</strong>
 </p>
 
-<div style="margin:20px; font-size:20px;"><strong>Enjoy exploring your Windows Clone app! 🎉💻🖱</strong>
+## ✨ What's inside
+
+| App | What it does |
+| --- | --- |
+| 🌐 **Chrome / Edge** | A browser shell with a real address bar. Type a search term or a URL and it loads inside the window. |
+| 🧮 **Calculator** | A real calculator: precedence, brackets, decimals, percentages, powers, keyboard input — no `eval()`. |
+| 📁 **File Explorer** | About me, education, skills, projects and résumé, laid out like Windows Explorer. |
+| 💻 **VS Code** | The project source, opened in an embedded GitHub1s editor. |
+| 🕹️ **Emoji Tic-Tac-Toe** | The classic game, embedded. |
+| 🎵 **Spotify** | A playlist player, embedded. |
+| ⌨️ **Terminal** | A small PowerShell-style shell. Try `help`, `ls`, `whoami`, `open chrome`, `date`, `clear`. |
+| 🗑️ **Recycle Bin** | Restore or empty the (joke) deleted files. |
+| 💤 **Power menu** | Sleep, shut down, or close the window — one of those is a trap. |
+
+Plus: a start menu with app search, desktop icons you can drag around, a context menu on right-click, a live clock, and a torch easter egg.
+
+## 🚀 Getting started
+
+```bash
+git clone https://github.com/Shreyas850/windows-11-3.0-main
+cd windows-11-3.0-main
+npm install
+npm start
+```
+
+The app opens at [http://localhost:3000](http://localhost:3000).
+
+Other scripts:
+
+```bash
+npm test            # watch mode (Jest + React Testing Library)
+npm test -- --watchAll=false   # single run, used in CI
+npm run build       # production build in ./build
+```
+
+## 🗂️ Project structure
+
+```
+public/                  static assets (icons, wallpapers, audio, screenshots)
+src/
+  Pages/                 route-level screens: lock screen, desktop
+  components/
+    apps/                Calculator, Browser, Explorer, VsCode, Terminal, Torch ...
+    layout/              Taskbar, StartMenu, shared TitleBar
+    user/                Login, UserProfile
+    utilities/           Power menu, right-click menu, lock screen slider
+  data/                  profile content, app metadata, skill icons
+  hooks/useViewport.js   viewport tracking + drag bounds for windows
+  utils/calculator.js    small, tested expression parser
+```
+
+## 🧠 Implementation notes
+
+- **No third-party hotlinks.** App icons are local SVG/PNG files, and the wallpaper is pure CSS, so the desktop renders correctly offline and cannot break because someone else's CDN went down.
+- **Safe maths.** The calculator uses a hand-written recursive-descent parser (`src/utils/calculator.js`) covered by unit tests, instead of `eval()`.
+- **Windows stay on screen.** Every window uses `useDragBounds`, so drag constraints follow resizes and never let a window disappear behind the taskbar.
+- **Fast first paint.** The skills page is code-split behind `React.lazy` and uses tree-shakeable brand icons, which took the production bundle from ~2.5 MB to ~130 kB of JavaScript (gzipped, everything included).
+- **Keyboard & screen readers.** Desktop icons are real buttons (Tab + Enter), the start menu search supports Enter/Escape, dialogs are labelled, and errors are announced with `aria-live`.
+
+## 🛠️ Tech
+
+React 18 · React Router · Tailwind CSS + daisyUI · Framer Motion · react-draggable · Jest + React Testing Library · Vercel Analytics
+
+## 🧪 Tests
+
+```bash
+npm test -- --watchAll=false
+```
+
+- `src/utils/calculator.test.js` — expression parsing, precedence, error handling.
+- `src/components/apps/Calculator.test.js` — button-driven calculations and errors.
+
+## 📸 Screenshots
+
+<p align="center">
+  <img src="public/screenshots/browser.png" alt="Browser" width="400">
+  <img src="public/screenshots/vscode.png" alt="VS Code" width="400">
+  <img src="public/screenshots/calculator.png" alt="Calculator" width="400">
+  <img src="public/screenshots/emoji.png" alt="Emoji Tic-Tac-Toe" width="400">
+  <img src="public/screenshots/explorer.png" alt="Explorer" width="400">
+  <img src="public/screenshots/startmenu.png" alt="Start menu" width="400">
+</p>
+
+> Some screenshots predate the latest UI polish; the live app is the source of truth.
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome. Fork the repo, make a focused change, run `npm test` and `npm run build`, then open a PR describing what changed and why.
+
+## 💡 Inspiration
+
+Originally inspired by [Vivek Patel's portfolio](https://vivek9patel.github.io/) and [w11CSS](https://github.com/laaouatni/w11CSS).
+
+## 📬 Contact
+
+- GitHub: [@Shreyas850](https://github.com/Shreyas850)
+- Email: [shreyasms49@gmail.com](mailto:shreyasms49@gmail.com)

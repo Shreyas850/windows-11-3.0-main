@@ -1,62 +1,86 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+const USER_NAME = "Shreyas";
+
+/**
+ * Demo sign-in screen.
+ *
+ * There used to be a hard-coded password here, which is neither secure (it is
+ * shipped to the browser) nor useful for a portfolio. Any password now unlocks
+ * the desktop, matching what the README has always promised.
+ */
 function Login() {
   const [password, setPassword] = useState("");
-  const [isError, setIsError] = useState(false);
-  
+  const [error, setError] = useState("");
   const navigate = useNavigate();
-  const CORRECT_PASSWORD = "shreyuu@19"; 
 
-  const handleLogin = (e) => {
-    e.preventDefault(); 
-    if (password === CORRECT_PASSWORD) {
-      navigate("/Shreyuu"); 
-    } else {
-      setIsError(true);
-      setPassword("");
+  const handleLogin = (event) => {
+    event.preventDefault();
+
+    if (!password.trim()) {
+      setError("Type anything (really) and press Enter.");
+      return;
     }
+
+    navigate(`/${USER_NAME}`);
   };
 
   return (
-    <div className="flex flex-col items-center justify-center h-full w-full text-white">
-      
-      {/* Profile Picture */}
-      <div className="w-32 h-32 rounded-full overflow-hidden mb-4 shadow-lg bg-gray-800 flex items-center justify-center">
-         <img 
-           src="/profile.jpg" 
-           alt="Profile" 
-           className="w-full h-full object-cover" 
-         />
+    <div className="flex h-full w-full flex-col items-center justify-center px-6 text-white">
+      <div className="mb-4 h-32 w-32 overflow-hidden rounded-full bg-gray-800 shadow-lg ring-1 ring-white/20">
+        <img
+          src="/profile.jpg"
+          alt=""
+          className="h-full w-full object-cover"
+          draggable="false"
+        />
       </div>
 
-      {/* Hardcoded Profile Name */}
-      <h2 className="text-3xl font-semibold mb-6">Shreyuu</h2>
+      <h1 className="mb-1 text-3xl font-semibold">{USER_NAME}</h1>
+      <p className="mb-6 text-sm text-white/60">Windows 11 Portfolio</p>
 
-      {/* The Password Form */}
-      <form onSubmit={handleLogin} className="flex flex-col items-center w-full max-w-xs">
-        <input 
+      <form
+        onSubmit={handleLogin}
+        className="flex w-full max-w-xs flex-col items-center"
+        noValidate
+      >
+        <label htmlFor="login-password" className="sr-only">
+          Password
+        </label>
+        <input
+          id="login-password"
           type="password"
           placeholder="Password"
+          autoComplete="off"
           value={password}
-          onChange={(e) => {
-            setPassword(e.target.value);
-            setIsError(false); 
+          onChange={(event) => {
+            setPassword(event.target.value);
+            setError("");
           }}
-          className={`w-full px-4 py-2 bg-white/20 border-b-2 outline-none text-white placeholder-gray-300 transition-all text-center ${
-            isError ? "border-red-500" : "border-white/50 focus:border-blue-400"
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? "login-error" : undefined}
+          className={`w-full border-b-2 bg-white/20 px-4 py-2 text-center text-white outline-none transition-colors placeholder:text-gray-300 ${
+            error ? "border-red-500" : "border-white/50 focus:border-blue-400"
           }`}
           autoFocus
         />
-        
-        {/* Error Feedback */}
-        {isError && (
-          <p className="text-red-400 text-sm mt-2 font-medium">
-            Incorrect password. Try again.
-          </p>
-        )}
 
-        <button type="submit" className="hidden">Submit</button>
+        <button
+          type="submit"
+          className="mt-4 rounded-md bg-white/20 px-5 py-2 text-sm transition-colors hover:bg-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400"
+        >
+          Sign in
+        </button>
+
+        <p
+          id="login-error"
+          role="status"
+          aria-live="polite"
+          className={`mt-3 text-center text-sm ${error ? "text-red-300" : "text-white/60"}`}
+        >
+          {error || "Any password works — it is a portfolio, not a bank."}
+        </p>
       </form>
     </div>
   );

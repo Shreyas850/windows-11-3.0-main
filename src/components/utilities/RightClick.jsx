@@ -1,76 +1,93 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const MenuItem = ({ text, onClick, showArrow = false }) => (
-  <div
-    className="hover:bg-neutral-700 rounded-md whitespace-nowrap w-full h-7 select-none flex items-center justify-between px-1"
+  <button
+    type="button"
+    role="menuitem"
     onClick={onClick}
+    className="flex h-8 w-full items-center justify-between gap-2 rounded-md px-2 text-left text-sm hover:bg-neutral-700 focus-visible:bg-neutral-700 focus-visible:outline-none"
   >
-    <div className="justify-center">{text}</div>
+    <span>{text}</span>
     {showArrow && (
-      <div className="material-symbols-outlined rotate-[-90deg] justify-end opacity-50 font-extralight">
+      <span className="material-symbols-outlined rotate-[-90deg] font-extralight opacity-50" aria-hidden="true">
         expand_more
-      </div>
+      </span>
     )}
-  </div>
+  </button>
 );
 
-function RightClick({ option }) {
-  const [contextMenuPosition, setContextMenuPosition] = useState({
-    x: 0,
-    y: 0,
-  });
-  const [showContextMenu, setShowContextMenu] = useState(false);
+const MENU_WIDTH = 240;
+const MENU_HEIGHT = 300;
+
+function RightClick({ option, onBackgroundClick }) {
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  const close = () => setIsOpen(false);
 
   const handleContextMenu = (event) => {
+    if (menuRef.current?.contains(event.target)) return;
     event.preventDefault();
-    const x = event.clientX;
-    const y = event.clientY;
-    const menuWidth = 240;
-    const menuHeight = 290;
 
-    const newX =
-      x + menuWidth > window.innerWidth ? window.innerWidth - menuWidth : x;
-    const newY =
-      y + menuHeight > window.innerHeight ? window.innerHeight - menuHeight : y;
-
-    setContextMenuPosition({ x: newX, y: newY });
-    setShowContextMenu(true);
+    setPosition({
+      x:
+        event.clientX + MENU_WIDTH > window.innerWidth
+          ? window.innerWidth - MENU_WIDTH
+          : event.clientX,
+      y:
+        event.clientY + MENU_HEIGHT > window.innerHeight
+          ? window.innerHeight - MENU_HEIGHT
+          : event.clientY,
+    });
+    setIsOpen(true);
   };
 
-  const handleClick = () => {
-    setShowContextMenu(false);
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") close();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
+  const handleBackgroundClick = () => {
+    close();
+    onBackgroundClick?.();
   };
 
   return (
     <div>
-      {showContextMenu && (
+      {isOpen && (
         <div
-          className="context-menu z-10 menu p-2 shadow rounded-xl bg-neutral-800 border-neutral-700 border-2 absolute"
-          style={{ left: contextMenuPosition.x, top: contextMenuPosition.y }}
+          ref={menuRef}
           role="menu"
-          aria-labelledby="context-menu"
+          aria-label="Desktop context menu"
+          className="context-menu menu rounded-xl border-2 border-neutral-700 bg-neutral-800 p-2 text-gray-200 shadow-2xl"
+          style={{ left: position.x, top: position.y }}
         >
-          <div className="w-[15rem] text-gray-300">
+          <div className="w-[15rem]">
             {option ? (
               <>
                 <MenuItem text="View" showArrow />
                 <MenuItem text="Sort by" showArrow />
-                <MenuItem text="Refresh" onClick={handleClick} />
-                <div className="divider m-0"></div>
+                <MenuItem text="Refresh" onClick={close} />
+                <div className="divider m-0" />
                 <MenuItem text="New" showArrow />
-                <div className="divider m-0"></div>
-                <MenuItem text="Display Settings" />
-                <MenuItem text="Personalize" />
-                <MenuItem text="Show More Options" />
+                <div className="divider m-0" />
+                <MenuItem text="Display settings" />
+                <MenuItem text="Personalise" />
+                <MenuItem text="Show more options" />
               </>
             ) : (
               <>
                 <MenuItem text="Meow" showArrow />
                 <MenuItem text="Meow" showArrow />
-                <MenuItem text="Meow" onClick={handleClick} />
-                <div className="divider m-0"></div>
+                <MenuItem text="Meow" onClick={close} />
+                <div className="divider m-0" />
                 <MenuItem text="Meow" showArrow />
-                <div className="divider m-0"></div>
+                <div className="divider m-0" />
                 <MenuItem text="Meow" />
                 <MenuItem text="Meow" />
                 <MenuItem text="Meow" />
@@ -83,9 +100,10 @@ function RightClick({ option }) {
       <div
         id="content"
         onContextMenu={handleContextMenu}
-        onClick={handleClick}
-        className="w-full h-full"
-      ></div>
+        onClick={handleBackgroundClick}
+        aria-hidden="true"
+        className="h-full w-full"
+      />
     </div>
   );
 }
