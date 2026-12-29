@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Spotify">
+  <circle cx="50" cy="50" r="48" fill="#1DB954"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M28 38c16-5 32-3 45 4" stroke-width="7"/>
+    <path d="M31 52c13-4 27-2 38 4" stroke-width="6"/>
+    <path d="M34 65c11-3 21-2 30 3" stroke-width="5"/>
+  </g>
+</svg>

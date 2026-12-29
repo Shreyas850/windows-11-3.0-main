@@ -1,39 +1,33 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
+
+function generateInitials(name) {
+  if (!name || typeof name !== "string") return "U";
+
+  const initials = name
+    .trim()
+    .split(/\s+/)
+    .map((word) => word.charAt(0))
+    .join("")
+    .toUpperCase();
+
+  return initials || "U";
+}
 
 function UserProfile({ name }) {
-  const [userInitials, setUserInitials] = useState("");
-
-  useEffect(() => {
-    if (name) {
-      setUserInitials(generateInitials(name));
-    }
-  }, [name]);
-
   return (
-    <div className="flex items-center justify-center w-36 h-full bg-blue-500 rounded-full text-white text-2xl font-bold select-none">
+    <div className="flex h-full w-28 items-center justify-center rounded-full bg-blue-500 text-white select-none">
       {name ? (
-        <div className="text-white text-4xl font-normal">{userInitials}</div>
+        <span className="text-2xl font-normal">{generateInitials(name)}</span>
       ) : (
-        <div className="avatar">
-          <div className="w-24 rounded-full">
-            <img
-              src="https://giffiles.alphacoders.com/532/53236.gif"
-              alt="Profile"
-            />
-          </div>
-        </div>
+        <img
+          src="/profile.jpg"
+          alt="Profile"
+          className="h-full w-full rounded-full object-cover"
+        />
       )}
     </div>
   );
 }
 
-function generateInitials(name) {
-  const words = name.split(" ");
-  const initials = words
-    .map((word) => word.charAt(0))
-    .join("")
-    .toUpperCase();
-  return initials;
-}
-
 export { UserProfile, generateInitials };
+export default UserProfile;

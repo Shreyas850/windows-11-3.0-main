@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Visual Studio Code">
+  <path fill="#0065A9" d="M76 6 43 36 22 21 8 28v44l14 7 21-15 33 30 12-6V12z"/>
+  <path fill="#1F9CF0" d="M76 6 43 36l-3 14 22 21 14-7z"/>
+  <path fill="#007ACC" d="M76 94 43 64V36l33 30z" opacity=".85"/>
+  <path fill="#fff" d="M22 21 8 28l14 7 21-14zm0 58 14-7-14-7-14 7z" opacity=".35"/>
+</svg>

@@ -1,105 +1,140 @@
-import React, { useRef, useCallback } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Draggable from "react-draggable";
-import { generateInitials } from "../user/UserProfile";
 import { useParams } from "react-router-dom";
-import RightClick from "../utilities/RightClick";
+import TitleBar from "../layout/TitleBar";
+import { generateInitials } from "../user/UserProfile";
+import { useDragBounds } from "../../hooks/useViewport";
 
-const TitleBar = ({ toggleBrowser }) => (
-  <div className="title-bar">
-    <div className="text-white h-9 w-full flex justify-end select-none">
-      <div className="h-full w-full">
-        <RightClick />
-      </div>
-      <div
-        className="material-symbols-outlined hover:bg-neutral-800 mb-2 w-11 flex justify-center items-center text-xl"
-        onClick={toggleBrowser}
-      >
-        minimize
-      </div>
-      <div className="material-symbols-outlined hover:bg-neutral-800 mb-2 w-11 flex justify-center items-center text-sm">
-        check_box_outline_blank
-      </div>
-      <div
-        className="material-symbols-outlined hover:bg-red-700 mb-2 w-12 flex justify-center items-center text-xl"
-        onClick={toggleBrowser}
-      >
-        close
-      </div>
-    </div>
-  </div>
-);
+const HOME_URL = "https://www.google.com/webhp?igu=1";
 
-const AddressBar = ({ name }) => (
-  <div className="flex bg-neutral-800 w-full h-10 border-neutral-700 border-b-[1.5px] mt-1">
-    <div className="flex py-1 w-28 justify-around">
-      <div className="material-symbols-outlined font-extralight text-xl opacity-45">arrow_back</div>
-      <div className="material-symbols-outlined font-extralight text-xl opacity-45">arrow_forward</div>
-      <div className="material-symbols-outlined font-extralight text-xl hover:bg-neutral-600 rounded-xl hover:bg-opacity-50">
-        refresh
-      </div>
-    </div>
-    <div className="w-[48vw] my-1.5 rounded-xl bg-neutral-700 relative">
-      <div className="opacity-50 text-left pl-3 flex items-center h-full">
-        <span className="material-symbols-outlined text-[20px] pr-3">search</span>
-        Search Google or type a URL
-      </div>
-      <div className="absolute right-2 top-0 text-lg opacity-80 material-symbols-outlined">star</div>
-    </div>
-    <div className="avatar placeholder flex justify-center items-center ml-6">
-      <div className="bg-blue-500 text-white rounded-full w-6 h-6">
-        {name && <div className="text-white text-md font-normal">{generateInitials(name)}</div>}
-      </div>
-    </div>
-    <img src="/images/options/dots.png" alt="options" className="h-4 w-4 rotate-90 m-2.5 opacity-60" />
-  </div>
-);
+function toUrl(input) {
+  const value = input.trim();
+  if (!value) return HOME_URL;
+  if (/^https?:\/\//i.test(value)) return value;
+  if (/^[\w-]+(\.[\w-]+)+/.test(value)) return `https://${value}`;
+  return `https://www.google.com/search?igu=1&q=${encodeURIComponent(value)}`;
+}
 
-const TabBar = () => (
-  <div className="absolute bg-neutral-800 top-[6.5px] h-[2em] left-[6px] w-60 rounded-t-lg flex">
-    <div className="flex justify-between items-center w-full">
-      <div className="pl-2 text-sm">New Tab</div>
-      <div className="material-symbols-outlined hover:bg-neutral-800 m-0.5 w-6 rounded-md flex justify-center items-center text-lg">
-        close
-      </div>
-    </div>
-    <div className="material-symbols-outlined absolute left-60 ml-0.5 h-7 w-8 flex justify-center hover:bg-neutral-800 rounded-md items-center text-xl">
-      add
-    </div>
-  </div>
-);
+function AddressBar({ url, onSubmit, name }) {
+  const [value, setValue] = useState(url);
 
-function Browser({ isAppOpen, toggleBrowser, bounds }) {
-  const explorerRef = useRef(null);
-  const homeUrl = "https://www.google.com/webhp?igu=1";
-  const { name } = useParams();
- 
-  const handleCloseBrowser = useCallback(() => {
-    toggleBrowser();
-  }, [toggleBrowser]);
+  const host = useMemo(() => {
+    try {
+      return new URL(url).host.replace(/^www\./, "");
+    } catch {
+      return "New tab";
+    }
+  }, [url]);
 
   return (
-    <>
-      <div className={`${isAppOpen ? "" : "hidden"} z-30 w-full h-screen pointer-events-none absolute`}>
-        <Draggable handle=".title-bar" nodeRef={explorerRef} bounds={bounds}>
-          <div
-            ref={explorerRef}
-            className="window bg-black h-[45rem] w-[70.5rem] rounded-xl overflow-hidden border-neutral-700 border-[1.5px] pointer-events-auto"
-          >
-            <TitleBar toggleBrowser={handleCloseBrowser} />
-            <div className="content text-white select-none text-center">
-              <TabBar />
-              <AddressBar name={name} />
-              <div className="h-[50em]">
-                <div className="h-full w-full flex flex-col flex-grow">
-                  <iframe src={homeUrl} className="flex-grow" id="chrome-screen" title="Chrome Url"></iframe>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Draggable>
+    <div className="flex h-11 w-full shrink-0 items-center gap-2 border-b-[1.5px] border-neutral-700 bg-neutral-800 px-2">
+      <div className="flex w-24 justify-around py-1">
+        <button
+          type="button"
+          aria-label="Back"
+          className="material-symbols-outlined text-xl font-extralight opacity-45"
+        >
+          arrow_back
+        </button>
+        <button
+          type="button"
+          aria-label="Forward"
+          className="material-symbols-outlined text-xl font-extralight opacity-45"
+        >
+          arrow_forward
+        </button>
+        <button
+          type="button"
+          aria-label="Reload"
+          onClick={() => onSubmit(url)}
+          className="material-symbols-outlined rounded-xl text-xl font-extralight hover:bg-neutral-600 hover:bg-opacity-50"
+        >
+          refresh
+        </button>
       </div>
-    </>
+
+      <form
+        className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-xl bg-neutral-700 px-3"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const next = toUrl(value);
+          setValue(next);
+          onSubmit(next);
+        }}
+      >
+        <span className="material-symbols-outlined text-[18px] opacity-60" aria-hidden="true">
+          search
+        </span>
+        <input
+          aria-label="Address and search bar"
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          onFocus={(event) => event.target.select()}
+          placeholder="Search Google or type a URL"
+          className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder-neutral-400 focus:outline-none"
+          spellCheck="false"
+        />
+        <span className="hidden max-w-[10rem] truncate text-xs text-neutral-400 md:block" aria-hidden="true">
+          {host}
+        </span>
+      </form>
+
+      <div
+        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-500 text-[10px] font-semibold text-white"
+        title={name ? `Signed in as ${name}` : "Guest"}
+      >
+        {name ? generateInitials(name) : "G"}
+      </div>
+      <img
+        src="/images/options/dots.png"
+        alt=""
+        className="m-1 h-4 w-4 shrink-0 rotate-90 opacity-60"
+      />
+    </div>
   );
 }
 
-export default Browser;
+export default function Browser({ isAppOpen, toggleBrowser }) {
+  const nodeRef = useRef(null);
+  const bounds = useDragBounds(1128, 720);
+  const { name } = useParams();
+  const [url, setUrl] = useState(HOME_URL);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const navigate = (nextUrl) => {
+    setUrl(nextUrl);
+    setReloadKey((key) => key + 1);
+  };
+
+  if (!isAppOpen) {
+    return <div className="hidden" aria-hidden="true" />;
+  }
+
+  return (
+    <div className="pointer-events-none absolute z-30 h-screen w-full">
+      <Draggable handle=".title-bar" nodeRef={nodeRef} bounds={bounds}>
+        <div
+          ref={nodeRef}
+          role="dialog"
+          aria-label="Browser"
+          className="window pointer-events-auto flex h-[min(45rem,calc(100vh-5.5rem))] w-[min(70.5rem,calc(100vw-1rem))] flex-col overflow-hidden rounded-xl border-[1.5px] border-neutral-700 bg-black text-white"
+        >
+          <TitleBar title="Google Chrome" onClose={toggleBrowser} onMinimize={toggleBrowser} />
+          <AddressBar url={url} onSubmit={navigate} name={name} />
+          <div className="min-h-0 flex-1 bg-white">
+            <iframe
+              key={reloadKey}
+              src={url}
+              title="Browser content"
+              className="h-full w-full border-0"
+              referrerPolicy="no-referrer"
+            />
+          </div>
+          <div className="shrink-0 border-t border-neutral-800 bg-neutral-900 px-3 py-1 text-[11px] text-neutral-500">
+            Some sites refuse to load inside a frame. Try google.com, wikipedia.org or your own project URLs.
+          </div>
+        </div>
+      </Draggable>
+    </div>
+  );
+}
